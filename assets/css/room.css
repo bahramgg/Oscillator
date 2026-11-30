@@ -2,7 +2,8 @@
    What is written over it keeps to the corners, as in the walk the room is made after: the name and the way out at the top, the set
    ahead at the foot on the left, the rule of all the sets at the right, a set's story beside it when it is open. Names and labels
    are the brush (TM Brush), reading text is Tenor Sans. The room is dark; the button beside "Index" makes it light.
-   Where the room cannot be walked (motion not wanted, no WebGL) the page is the same sets as a list (.rm__flat).
+   Where the room cannot be walked (motion not wanted, no WebGL) the page is the same sets as a list (.rm__flat); where it is walked,
+   that list stays on the page unseen, as words only (for a screen reader and a search engine).
    Also here: the way in, on the home page's "The room". */
 
 /* the way in: under the line in the room's frame on the home page */
@@ -23,7 +24,11 @@ html.room-held { overflow: hidden; }
 .rm.is-light { --rm-bg: #F4F3EF; --rm-ink: #111110; --rm-dim: rgba(17, 17, 16, .55); --rm-line: rgba(17, 17, 16, .13); --rm-pill: rgba(244, 243, 239, .7);
   --rm-pill-line: rgba(17, 17, 16, .16); --rm-solid: #111110; --rm-solid-ink: #F4F3EF; --rm-veil: rgba(244, 243, 239, .82); }
 .rm__stage { display: none; }
-.rm.is-live .rm__flat { display: none; }
+/* while the room is walked its list stays on the page, unseen, as words only (as .vh does, style.css): for a screen reader, and for a
+   search engine, which else finds the page all but empty (Google called /room a "Soft 404", 2026-11-30). Its photos and brush strokes
+   are not drawn, and its links and the site's foot are left out, so that no key goes into what is not seen */
+.rm.is-live .rm__flat { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.rm.is-live .rmc__img, .rm.is-live .rm__flat canvas, .rm.is-live .rm__flat .links, .rm.is-live .rm__flat .foot { display: none; }
 .rm.is-live .rm__stage { display: block; position: fixed; z-index: 20; inset: 0; overflow: hidden; background: var(--rm-bg); color: var(--rm-ink); transition: background-color .5s, color .5s; }
 .rm__cv { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
 .rm.is-live .rm__cv { cursor: none; }
