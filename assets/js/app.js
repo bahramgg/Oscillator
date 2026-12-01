@@ -55,7 +55,9 @@
   function artistByName(n) { for (var i = 0; i < ARTISTS.length; i++) if (plain(ARTISTS[i].name) === plain(n)) return ARTISTS[i]; return null; }
   function eventByDate(d) { for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].date === d) return EVENTS[i]; return null; }
   // the artists in the order of their mixes, the newest first
-  var PEOPLE = ARTISTS.slice().sort(function (a, b) { var x = mixesOf(a)[0], y = mixesOf(b)[0]; return (y ? +mixNo(y) : -1) - (x ? +mixNo(x) : -1); });
+  // an artist's number: their mix's, or before the mix is out the num given in data.js (2026-12-01)
+  function noOf(a) { var t = mixesOf(a)[0]; return t ? mixNo(t) : (a.num || ''); }
+  var PEOPLE = ARTISTS.slice().sort(function (a, b) { var x = mixesOf(a)[0], y = mixesOf(b)[0]; return (y ? +mixNo(y) : b.num ? +b.num : -1) - (x ? +mixNo(x) : a.num ? +a.num : -1); });
   var LINKS = { instagram: 'Instagram', soundcloud: 'SoundCloud', residentadvisor: 'Resident Advisor', bandcamp: 'Bandcamp', beatport: 'Beatport', spotify: 'Spotify', youtube: 'YouTube' };
   function years(list) { var m = {}, out = []; list.forEach(function (x) { var y = String(x.date).slice(0, 4); if (!m[y]) { m[y] = { y: y, n: 0 }; out.push(m[y]); } m[y].n++; }); return out.sort(function (a, b) { return b.y - a.y; }); }
   /* ─── the sections' names ───────────────────────────────────────────── */
@@ -110,8 +112,8 @@
       '<p class="card__no g">' + mixNo(t) + '</p><h3 class="card__who g">' + link('/mixes/' + mixNo(t), '', esc(mixWho(t))) + '</h3><p class="card__meta g">' + date(t.date) + '<span>' + clock(t.duration) + '</span></p></article>';
   }
   function artistCard(a) {
-    var t = mixesOf(a)[0];
-    return link('/artists/' + a.slug, 'card card--artist', img(thumb(a.poster), 640, 640, 'Poster for ' + a.name) + '<span class="card__who g">' + esc(a.name) + '</span>' + (t ? '<span class="card__meta g">Session ' + mixNo(t) + '</span>' : ''));
+    var no = noOf(a);
+    return link('/artists/' + a.slug, 'card card--artist', img(thumb(a.poster), 640, 640, 'Poster for ' + a.name) + '<span class="card__who g">' + esc(a.name) + '</span>' + (no ? '<span class="card__meta g">Session ' + esc(no) + '</span>' : ''));
   }
   function lineup(e) { return (e.lineup || []).map(function (n) { var a = artistByName(n); return a ? link('/artists/' + a.slug, '', esc(n)) : esc(n); }).join(', '); }
   // an event's poster as a short film: the page shows a still of it; the film itself is fetched and sounds only when the visitor
