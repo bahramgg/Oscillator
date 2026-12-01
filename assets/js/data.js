@@ -55,11 +55,6 @@ window.TM = {
      ------------------------------------------------------------------------ */
   artists: [
     // Roster in series order (newest first), each with their series poster
-    // 034 to 032 (2026-12-01): their posters are the label's own (K3: the photo whole, with B's edit, the words in the brush);
-    // their mixes are not out yet, so num gives the number
-    { slug: 'ram-xlii', name: 'RAM XLII', num: '034', poster: 'assets/img/posters/ram-xlii.jpg', role: '', city: '', photo: '', bio: [], links: { instagram: 'https://www.instagram.com/ramxlii/', soundcloud: '' }, transmissions: [], videos: [] },
-    { slug: 'perry', name: 'PERRY', num: '033', poster: 'assets/img/posters/perry.jpg', role: '', city: '', photo: '', bio: [], links: { instagram: 'https://www.instagram.com/_per_ryy_/', soundcloud: '' }, transmissions: [], videos: [] },
-    { slug: 'rb', name: 'RB', num: '032', poster: 'assets/img/posters/rb.jpg', role: '', city: '', photo: '', bio: [], links: { instagram: 'https://www.instagram.com/rb.flac/', soundcloud: '' }, transmissions: [], videos: [] },
     { slug: 'la-hera', name: 'La Hera', poster: 'assets/img/posters/la-hera.jpg', role: '', city: '', photo: '', bio: [], links: { instagram: 'https://www.instagram.com/dj_la_hera/', soundcloud: '' }, transmissions: ['osc-019'], videos: [] },
     { slug: 'kenzo', name: 'Kenzo', poster: 'assets/img/posters/kenzo.jpg', role: '', city: '', photo: '', bio: [], links: { instagram: 'https://www.instagram.com/shayan.kenzo/', soundcloud: '' }, transmissions: ['osc-031'], videos: [] },
     { slug: 'mahyar-arabiyan', name: 'Mahyar Arabiyan', poster: 'assets/img/posters/mahyar-arabiyan.jpg', role: '', city: '', photo: '', bio: [], links: { instagram: 'https://www.instagram.com/mah7arr/', soundcloud: '' }, transmissions: ['osc-030'], videos: [] },
